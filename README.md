@@ -157,7 +157,7 @@ A Natural Language Processing project that detects indicators of depression, anx
 https://linkedin.com/in/jyotirmay-sharma-952856252
 
 🐙 GitHub:
-https://github.com/YOUR_USERNAME
+https://github.com/jayysharma14
 
 ---
 
