@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jyotirmaya Sharma — Cybersecurity Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0e14;
+    --bg-raised: #10161f;
+    --bg-inset: #060a10;
+    --border: #1e2733;
+    --border-soft: #161d27;
+    --text: #e6edf3;
+    --text-muted: #7c8b9d;
+    --text-dim: #4a5568;
+    --teal: #4fd1c5;
+    --teal-dim: #2a5f5a;
+    --amber: #f5a623;
+    --danger: #f1595c;
+    --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    --sans: 'IBM Plex Sans', -apple-system, sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--border-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity:0.35;
+    pointer-events:none;
+    z-index:0;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+  }
+
+  a{color:inherit;}
+
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(10,14,20,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .nav-inner{
+    max-width:1040px; margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-logo{
+    font-family:var(--mono); font-weight:700; font-size:15px;
+    color:var(--teal); letter-spacing:0.5px;
+  }
+  .nav-logo .cursor{
+    display:inline-block; width:8px; height:16px; background:var(--teal);
+    vertical-align:-3px; margin-left:2px;
+    animation:blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .nav-links{display:flex; gap:28px; list-style:none; font-family:var(--mono); font-size:13px;}
+  .nav-links a{
+    color:var(--text-muted); text-decoration:none; position:relative; padding:4px 2px;
+    transition:color 0.2s;
+  }
+  .nav-links a::before{content:'./';color:var(--text-dim);}
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--teal);}
+  .nav-links a:focus-visible{outline:1px solid var(--teal); outline-offset:4px;}
+  #navToggle{display:none;}
+  @media (max-width:720px){
+    .nav-links{display:none;}
+  }
+
+  /* ---------- HERO / TERMINAL ---------- */
+  header.hero{
+    padding:160px 0 90px;
+    position:relative; z-index:1;
+  }
+  .hero-eyebrow{
+    font-family:var(--mono); font-size:13px; color:var(--amber);
+    letter-spacing:1px; margin-bottom:16px;
+  }
+  .hero-eyebrow::before{content:'[!] ';}
+  h1.hero-title{
+    font-family:var(--mono); font-weight:800;
+    font-size:clamp(32px, 5.5vw, 56px);
+    line-height:1.1; color:var(--text); margin-bottom:14px;
+    letter-spacing:-0.5px;
+  }
+  .hero-title .accent{color:var(--teal);}
+  .hero-sub{
+    font-size:17px; color:var(--text-muted); max-width:560px; margin-bottom:40px;
+  }
+
+  .terminal{
+    background:var(--bg-inset);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 30px 80px -30px rgba(0,0,0,0.6);
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:11px 16px;
+    background:var(--bg-raised);
+    border-bottom:1px solid var(--border);
+  }
+  .dot{width:10px; height:10px; border-radius:50%;}
+  .dot.red{background:#f1595c;} .dot.yellow{background:#f5a623;} .dot.green{background:#4fd1c5;}
+  .terminal-title{
+    margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--text-dim);
+  }
+  .terminal-body{
+    font-family:var(--mono); font-size:13.5px; padding:22px 20px 26px;
+    min-height:280px;
+  }
+  .terminal-line{color:var(--text-muted); margin-bottom:4px;}
+  .terminal-line .prompt{color:var(--teal);}
+  .terminal-line .cmd{color:var(--text);}
+  .scan-header{color:var(--text-dim); margin:14px 0 10px; font-size:12.5px;}
+  .port-row{
+    display:grid; grid-template-columns:90px 70px 1fr auto;
+    gap:14px; align-items:center;
+    padding:7px 8px; margin:0 -8px;
+    border-radius:5px;
+    color:var(--text-muted);
+    text-decoration:none;
+    background:transparent;
+    transition:background 0.15s, color 0.15s;
+    opacity:0; transform:translateY(4px);
+    animation:rowIn 0.4s ease forwards;
+  }
+  .port-row:hover, .port-row:focus-visible{background:rgba(79,209,197,0.08); color:var(--text);}
+  .port-row:focus-visible{outline:1px solid var(--teal); outline-offset:2px;}
+  .port-row .state{color:var(--teal); font-weight:600;}
+  .port-row .svc{color:var(--text);}
+  .port-row .go{color:var(--text-dim); font-size:11px;}
+  .port-row:hover .go, .port-row:focus-visible .go{color:var(--amber);}
+  @keyframes rowIn{to{opacity:1; transform:translateY(0);}}
+
+  .terminal-footer-line{
+    margin-top:14px; color:var(--text-dim); font-size:12px;
+  }
+  .terminal-footer-line .ok{color:var(--teal);}
+
+  /* ---------- SECTION SCAFFOLDING ---------- */
+  section{padding:90px 0; position:relative; z-index:1; border-top:1px solid var(--border-soft);}
+  .section-head{margin-bottom:44px;}
+  .section-tag{
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+    text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px;
+  }
+  .section-tag::before{content:'// ';color:var(--teal);}
+  h2.section-title{
+    font-family:var(--mono); font-weight:700; font-size:clamp(24px,3.5vw,32px);
+    color:var(--text);
+  }
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:48px; align-items:start;
+  }
+  .about-text p{color:var(--text-muted); font-size:16px; margin-bottom:16px; max-width:520px;}
+  .about-text strong{color:var(--text); font-weight:600;}
+  .info-card{
+    background:var(--bg-raised); border:1px solid var(--border); border-radius:10px;
+    padding:22px 24px; font-family:var(--mono); font-size:13px;
+  }
+  .info-card .row{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed var(--border);}
+  .info-card .row:last-child{border-bottom:none;}
+  .info-card .k{color:var(--text-dim);}
+  .info-card .v{color:var(--text); text-align:right;}
+  .info-card .v a{color:var(--teal); text-decoration:none;}
+  .info-card .v a:hover{text-decoration:underline;}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:16px;
+  }
+  .skill-card{
+    background:var(--bg-raised); border:1px solid var(--border); border-radius:10px;
+    padding:20px;
+  }
+  .skill-card .head{
+    display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;
+  }
+  .skill-card .cat{font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:0.5px;}
+  .skill-card .badge{
+    font-family:var(--mono); font-size:10px; color:var(--teal); border:1px solid var(--teal-dim);
+    padding:2px 7px; border-radius:20px;
+  }
+  .chip-list{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:var(--mono); font-size:12.5px; color:var(--text-muted);
+    background:var(--bg-inset); border:1px solid var(--border);
+    padding:5px 10px; border-radius:6px;
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .log{border-left:2px solid var(--border); margin-left:6px;}
+  .log-entry{position:relative; padding:0 0 34px 30px;}
+  .log-entry:last-child{padding-bottom:0;}
+  .log-entry::before{
+    content:''; position:absolute; left:-7px; top:2px;
+    width:12px; height:12px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--teal);
+  }
+  .log-meta{
+    font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-bottom:6px;
+    display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+  }
+  .log-meta .status{
+    color:var(--teal); border:1px solid var(--teal-dim); padding:1px 8px; border-radius:20px; font-size:10.5px;
+  }
+  .log-role{font-size:18px; font-weight:600; color:var(--text); margin-bottom:2px;}
+  .log-org{font-family:var(--mono); font-size:13px; color:var(--text-muted); margin-bottom:10px;}
+  .log-entry ul{margin-left:18px; color:var(--text-muted); font-size:15px;}
+  .log-entry li{margin-bottom:6px;}
+
+  /* ---------- PROJECTS ---------- */
+  .project-card{
+    background:var(--bg-raised); border:1px solid var(--border); border-radius:12px;
+    padding:28px; margin-bottom:22px;
+  }
+  .project-top{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:16px;
+    margin-bottom:14px; flex-wrap:wrap;
+  }
+  .project-id{font-family:var(--mono); font-size:11px; color:var(--text-dim);}
+  .project-title{font-size:20px; font-weight:700; color:var(--text); margin-top:4px;}
+  .severity{
+    font-family:var(--mono); font-size:11px; padding:4px 10px; border-radius:20px;
+    white-space:nowrap; height:fit-content;
+  }
+  .severity.high{color:var(--danger); border:1px solid #5c2a2b; background:rgba(241,89,92,0.08);}
+  .severity.med{color:var(--amber); border:1px solid #5c4a1f; background:rgba(245,166,35,0.08);}
+  .project-card ul{margin-left:18px; color:var(--text-muted); font-size:15px; margin-bottom:14px;}
+  .project-card li{margin-bottom:6px;}
+  .stack-line{font-family:var(--mono); font-size:12px; color:var(--text-dim); padding-top:12px; border-top:1px dashed var(--border);}
+  .stack-line span{color:var(--teal);}
+
+  /* ---------- CERTS ---------- */
+  .cert-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px;}
+  .cert-card{
+    background:var(--bg-raised); border:1px solid var(--border); border-radius:10px;
+    padding:20px; display:flex; gap:14px; align-items:flex-start;
+  }
+  .cert-icon{
+    font-family:var(--mono); font-size:13px; color:var(--bg); background:var(--teal);
+    width:34px; height:34px; border-radius:8px; display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; font-weight:800;
+  }
+  .cert-name{font-size:14.5px; font-weight:600; color:var(--text); margin-bottom:3px;}
+  .cert-note{font-family:var(--mono); font-size:11.5px; color:var(--text-dim);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-panel{
+    background:var(--bg-inset); border:1px solid var(--border); border-radius:12px;
+    padding:40px; text-align:left;
+  }
+  .contact-panel .prompt-line{font-family:var(--mono); font-size:14px; color:var(--text-muted); margin-bottom:22px;}
+  .contact-panel .prompt-line .p{color:var(--teal);}
+  .contact-actions{display:flex; flex-wrap:wrap; gap:14px;}
+  .btn{
+    font-family:var(--mono); font-size:13.5px; padding:12px 20px; border-radius:8px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all 0.15s;
+  }
+  .btn-primary{background:var(--teal); color:#06110f; font-weight:700;}
+  .btn-primary:hover{background:#6fe0d5;}
+  .btn-ghost{border:1px solid var(--border); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--teal); color:var(--teal);}
+  .btn:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+
+  footer{
+    padding:30px 0 60px; text-align:center; font-family:var(--mono);
+    font-size:12px; color:var(--text-dim);
+  }
+
+  @media (max-width:720px){
+    .about-grid{grid-template-columns:1fr;}
+    .port-row{grid-template-columns:60px 55px 1fr auto; font-size:12px;}
+    .terminal-body{font-size:12px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">jyotirmaya@sec<span class="cursor"></span></div>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#certs">certs</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="hero-eyebrow">target acquired</div>
+  <h1 class="hero-title">Jyotirmaya Sharma —<br><span class="accent">Cybersecurity Specialist</span></h1>
+  <p class="hero-sub">Computer Science Engineer building and breaking systems — network security, penetration testing, and ML-driven threat detection. Based in Jaipur, India.</p>
+
+  <div class="terminal" role="group" aria-label="Site navigation styled as a port scan">
+    <div class="terminal-bar">
+      <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+      <span class="terminal-title">jyotirmaya@sec: ~</span>
+    </div>
+    <div class="terminal-body">
+      <div class="terminal-line"><span class="prompt">$</span> <span class="cmd">nmap -sV jyotirmaya.sh</span></div>
+      <div class="scan-header">PORT&nbsp;&nbsp;&nbsp;&nbsp;STATE&nbsp;&nbsp;&nbsp;SERVICE</div>
+
+      <a href="#about" class="port-row" style="animation-delay:.05s">
+        <span>22/tcp</span><span class="state">open</span><span class="svc">about — profile &amp; summary</span><span class="go">→ connect</span>
+      </a>
+      <a href="#experience" class="port-row" style="animation-delay:.15s">
+        <span>443/tcp</span><span class="state">open</span><span class="svc">experience — work history</span><span class="go">→ connect</span>
+      </a>
+      <a href="#projects" class="port-row" style="animation-delay:.25s">
+        <span>8080/tcp</span><span class="state">open</span><span class="svc">projects — IDS &amp; NLP builds</span><span class="go">→ connect</span>
+      </a>
+      <a href="#skills" class="port-row" style="animation-delay:.35s">
+        <span>3389/tcp</span><span class="state">open</span><span class="svc">skills — tools &amp; stack</span><span class="go">→ connect</span>
+      </a>
+      <a href="#certs" class="port-row" style="animation-delay:.45s">
+        <span>161/udp</span><span class="state">open</span><span class="svc">certs — credentials</span><span class="go">→ connect</span>
+      </a>
+      <a href="#contact" class="port-row" style="animation-delay:.55s">
+        <span>25/tcp</span><span class="state">open</span><span class="svc">contact — reach out</span><span class="go">→ connect</span>
+      </a>
+
+      <div class="terminal-footer-line">Nmap done: 1 host up, 6 ports open. <span class="ok">Host is responsive — feel free to connect.</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-tag">01 — profile</div>
+      <h2 class="section-title">About</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>I'm a Computer Science Engineer focused on <strong>cybersecurity, network defense, and applied machine learning</strong>. My work spans vulnerability assessment and penetration testing on the offensive side, to building ML models that detect intrusions and anomalies on the defensive side.</p>
+        <p>I like systems that get tested under pressure — whether that's a network architecture facing a red-team exercise, or a classifier facing an unseen attack pattern. Currently working as a Cyber Security Specialist at Topnotch Technology while completing my B.Tech in Computer Science and Engineering.</p>
+      </div>
+      <div class="info-card">
+        <div class="row"><span class="k">location</span><span class="v">Jaipur, Rajasthan, IN</span></div>
+        <div class="row"><span class="k">role</span><span class="v">Cyber Security Specialist</span></div>
+        <div class="row"><span class="k">education</span><span class="v">B.Tech CSE, JECRC University</span></div>
+        <div class="row"><span class="k">phone</span><span class="v">+91 63778 69339</span></div>
+        <div class="row"><span class="k">email</span><span class="v"><a href="mailto:Jyotirmays79@gmail.com">Jyotirmays79@gmail.com</a></span></div>
+        <div class="row"><span class="k">linkedin</span><span class="v"><a href="https://linkedin.com/in/jyotirmay-sharma-952856252" target="_blank" rel="noopener">/jyotirmay-sharma</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-tag">02 — timeline</div>
+      <h2 class="section-title">Experience</h2>
+    </div>
+    <div class="log reveal">
+      <div class="log-entry">
+        <div class="log-meta"><span class="status">active</span> Jan 2026 — Present</div>
+        <div class="log-role">Cyber Security Specialist</div>
+        <div class="log-org">Topnotch Technology · Jaipur, India</div>
+        <ul>
+          <li>Developed and deployed network security architectures aligned with industry best practices and regulatory compliance standards.</li>
+          <li>Conducted vulnerability assessments and penetration testing to identify and remediate critical security weaknesses.</li>
+        </ul>
+      </div>
+      <div class="log-entry">
+        <div class="log-meta"><span class="status">closed</span> Sep 2025 — Dec 2025</div>
+        <div class="log-role">Cyber Security Intern</div>
+        <div class="log-org">Topnotch Technology · Jaipur, India</div>
+        <ul>
+          <li>Implemented Python-based solutions collaboratively within the development team while expanding proficiency in Java programming.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-tag">03 — case files</div>
+      <h2 class="section-title">Projects</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="project-card">
+        <div class="project-top">
+          <div>
+            <div class="project-id">CASE-001</div>
+            <div class="project-title">CyberShield: AI-Based Intrusion Detection System</div>
+          </div>
+          <span class="severity high">network · high impact</span>
+        </div>
+        <ul>
+          <li>Built an AI-based IDS to classify network traffic as normal or malicious using machine learning.</li>
+          <li>Processed and analyzed the UNSW-NB15 dataset with data preprocessing, feature engineering, and encoding for accurate threat detection.</li>
+          <li>Trained and compared multiple ML models — Random Forest achieved the best F1-score and cross-validation results.</li>
+          <li>Built a real-time monitoring dashboard in Streamlit for live intrusion prediction and attack analysis.</li>
+        </ul>
+        <div class="stack-line"><span>stack:</span> Python · Scikit-learn · Pandas · NumPy · Streamlit · UNSW-NB15</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div>
+            <div class="project-id">CASE-002</div>
+            <div class="project-title">Mental Health Assessment Model</div>
+          </div>
+          <span class="severity med">NLP · applied ML</span>
+        </div>
+        <ul>
+          <li>Built an NLP-based assessment system to detect indicators of depression, anxiety, and restlessness from user text.</li>
+          <li>Applied text preprocessing, tokenization, and sentiment analysis to extract signal from unstructured language.</li>
+          <li>Integrated ML models for real-time text classification to improve assessment accuracy.</li>
+          <li>Deployed via ngrok API integration for secure remote access and live interaction testing.</li>
+        </ul>
+        <div class="stack-line"><span>stack:</span> Python · NLP · Sentiment Analysis · ngrok</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-tag">04 — enumeration</div>
+      <h2 class="section-title">Skills</h2>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <div class="head"><span class="cat">languages</span><span class="badge">3</span></div>
+        <div class="chip-list">
+          <span class="chip">Python</span><span class="chip">Java</span><span class="chip">Bash</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="head"><span class="cat">security tools</span><span class="badge">6</span></div>
+        <div class="chip-list">
+          <span class="chip">Kali Linux</span><span class="chip">Nmap</span><span class="chip">Wireshark</span>
+          <span class="chip">Burp Suite</span><span class="chip">Splunk</span><span class="chip">Metasploit</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="head"><span class="cat">machine learning</span><span class="badge">4</span></div>
+        <div class="chip-list">
+          <span class="chip">Scikit-learn</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Streamlit</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="head"><span class="cat">databases</span><span class="badge">2</span></div>
+        <div class="chip-list">
+          <span class="chip">MySQL</span><span class="chip">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="head"><span class="cat">cloud platforms</span><span class="badge">3</span></div>
+        <div class="chip-list">
+          <span class="chip">Microsoft Azure</span><span class="chip">AWS</span><span class="chip">Google Cloud</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="head"><span class="cat">languages spoken</span><span class="badge">2</span></div>
+        <div class="chip-list">
+          <span class="chip">English</span><span class="chip">Hindi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-tag">05 — credentials</div>
+      <h2 class="section-title">Certifications</h2>
+    </div>
+    <div class="cert-grid reveal">
+      <div class="cert-card">
+        <div class="cert-icon">DS</div>
+        <div><div class="cert-name">DSA with Java</div><div class="cert-note">data structures &amp; algorithms</div></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">EH</div>
+        <div><div class="cert-name">Ethical Hacker</div><div class="cert-note">offensive security fundamentals</div></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">JC</div>
+        <div><div class="cert-name">Junior Cybersecurity Analyst</div><div class="cert-note">SOC &amp; analysis fundamentals</div></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">FE</div>
+        <div><div class="cert-name">Front-End Developer</div><div class="cert-note">web fundamentals</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-tag">06 — connect</div>
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <div class="contact-panel reveal">
+      <div class="prompt-line"><span class="p">$</span> contact --send --to=jyotirmaya --subject="let's talk security"</div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:Jyotirmays79@gmail.com">✉ Email me</a>
+        <a class="btn btn-ghost" href="tel:+916377869339">☎ +91 63778 69339</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/jyotirmay-sharma-952856252" target="_blank" rel="noopener">in LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Jyotirmaya Sharma · scan complete, connection closed gracefully.</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
